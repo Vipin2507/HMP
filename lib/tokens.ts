@@ -1,0 +1,38 @@
+export const tokens = {
+  light: {
+    background: "#F6F5F3",
+    surface: "#FFFFFF",
+    border: "#E3DDD8",
+    text: "#201715",
+    mutedText: "#6B5D58",
+    brand: "#82202F",
+    incomeFill: "#15803D",
+    incomeText: "#15803D",
+    expenseFill: "#B91C1C",
+    expenseText: "#B91C1C",
+    fromOwnerFill: "#4338CA",
+    fromOwnerText: "#4338CA",
+    toOwnerFill: "#9A4A0B",
+    toOwnerText: "#9A4A0B",
+    onFill: "#FFFFFF",
+  },
+  dark: {
+    background: "#171110",
+    surface: "#231C19",
+    border: "#3A2F2B",
+    text: "#F5F0EC",
+    mutedText: "#B9ACA5",
+    brand: "#82202F",
+    incomeFill: "#15803D",
+    incomeText: "#4ADE80",
+    expenseFill: "#B91C1C",
+    expenseText: "#F87171",
+    fromOwnerFill: "#4338CA",
+    fromOwnerText: "#A5B4FC",
+    toOwnerFill: "#9A4A0B",
+    toOwnerText: "#FBBF24",
+    onFill: "#FFFFFF",
+  },
+} as const;
+
+export type ThemeTokens = (typeof tokens)["light"];

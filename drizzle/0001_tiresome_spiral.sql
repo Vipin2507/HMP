@@ -1,0 +1,1 @@
+ALTER TABLE "day_counts" ALTER COLUMN "counted_paise" DROP NOT NULL;

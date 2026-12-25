@@ -1,1 +1,167 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-mukta);
+  --font-sans: var(--font-noto);
+  --font-amount: var(--font-noto);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--brand);
+  --color-primary-foreground: var(--on-brand);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--expense-fill);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--brand);
+  --color-brand: var(--brand);
+  --color-income: var(--income-text);
+  --color-income-fill: var(--income-fill);
+  --color-expense: var(--expense-text);
+  --color-expense-fill: var(--expense-fill);
+  --color-from-owner: var(--from-owner-text);
+  --color-from-owner-fill: var(--from-owner-fill);
+  --color-to-owner: var(--to-owner-text);
+  --color-to-owner-fill: var(--to-owner-fill);
+  --color-on-fill: var(--on-fill);
+  --color-sidebar: var(--surface);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-primary: var(--brand);
+  --color-sidebar-primary-foreground: var(--on-brand);
+  --color-sidebar-accent: var(--muted);
+  --color-sidebar-accent-foreground: var(--foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--brand);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+}
+
+:root {
+  --background: #f6f5f3;
+  --surface: #ffffff;
+  --foreground: #201715;
+  --muted: #efeae6;
+  --muted-foreground: #6b5d58;
+  --border: #e3ddd8;
+  --brand: #82202f;
+  --on-brand: #ffffff;
+  --on-fill: #ffffff;
+  --income-fill: #15803d;
+  --income-text: #15803d;
+  --expense-fill: #b91c1c;
+  --expense-text: #b91c1c;
+  --from-owner-fill: #4338ca;
+  --from-owner-text: #4338ca;
+  --to-owner-fill: #9a4a0b;
+  --to-owner-text: #9a4a0b;
+  --radius: 8px;
+}
+
+.dark {
+  --background: #171110;
+  --surface: #231c19;
+  --foreground: #f5f0ec;
+  --muted: #2c2320;
+  --muted-foreground: #b9aca5;
+  --border: #3a2f2b;
+  --brand: #82202f;
+  --on-brand: #ffffff;
+  --on-fill: #ffffff;
+  --income-fill: #15803d;
+  --income-text: #4ade80;
+  --expense-fill: #b91c1c;
+  --expense-text: #f87171;
+  --from-owner-fill: #4338ca;
+  --from-owner-text: #a5b4fc;
+  --to-owner-fill: #9a4a0b;
+  --to-owner-text: #fbbf24;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    min-height: 100dvh;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-family: var(--font-heading), var(--font-sans), sans-serif;
+  }
+
+  .tabular-nums,
+  .font-amount {
+    font-family: var(--font-amount), var(--font-sans), sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+}

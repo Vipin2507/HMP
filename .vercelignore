@@ -1,0 +1,6 @@
+.pgdata
+.pgdata-utf8
+e2e
+playwright-report
+test-results
+coverage

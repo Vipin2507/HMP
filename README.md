@@ -1,34 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# मारुति पैलेस · रोज़ की पर्ची
 
-## Getting Started
+Mobile-first installable PWA for daily hotel cash entries and reconciliation.
 
-First, run the development server:
+The interface is Hindi. Code, comments, and database names are English.
+
+## Local setup
+
+1. Copy `.env.example` to `.env.local`.
+2. Set `SESSION_SECRET` to at least 32 random characters.
+3. Set `SEED_OWNER_NAME` and a 6-digit `SEED_OWNER_PIN`.
+4. Point `DATABASE_URL` at Postgres.
+
+If you do not have Neon yet, start the local UTF-8 database:
+
+```bash
+npx tsx scripts/start-local-db.ts
+```
+
+Then set:
+
+```bash
+DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54329/maruti_palace
+```
+
+5. Install, migrate, and seed:
+
+```bash
+npm install
+npm run db:migrate
+npm run seed:owner
+```
+
+Optional development employees:
+
+```bash
+SEED_EMPLOYEE_ONE_NAME=राजू
+SEED_EMPLOYEE_ONE_PIN=1234
+SEED_EMPLOYEE_TWO_NAME=सीमा
+SEED_EMPLOYEE_TWO_PIN=5678
+npm run seed:employees
+```
+
+6. Start the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Neon setup
 
-## Learn More
+1. Create a Neon project in the same region you will use for the app host, for example Singapore.
+2. Copy the pooled connection string into `DATABASE_URL`.
+3. Copy the direct connection string into `DATABASE_URL_UNPOOLED` for migrations.
+4. Keep `?sslmode=require` on both URLs.
 
-To learn more about Next.js, take a look at the following resources:
+The app uses the pooled URL at runtime with prepared statements disabled.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Migrations and seed
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run db:generate
+npm run db:migrate
+npm run seed:owner
+```
+
+`seed:owner` creates the first owner and the default Hindi categories if they are missing. It does not reset an existing owner PIN.
+
+## Checks
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Create a Neon database in Mumbai (`ap-south-1`) so it sits next to the Vercel `bom1` region.
+2. Import this repo in Vercel, or run `npx vercel`.
+3. Set these environment variables for Production, Preview, and Development:
+   - `DATABASE_URL`: Neon pooled URL with `sslmode=require`
+   - `DATABASE_URL_UNPOOLED`: Neon direct URL
+   - `SESSION_SECRET`: at least 32 random characters
+4. Deploy.
+5. From a machine that can reach Neon, run:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run db:migrate
+npm run seed:owner
+```
+
+`seed:owner` needs `SEED_OWNER_NAME` and a 6-digit `SEED_OWNER_PIN` in the local environment. Those seed values are not required on Vercel after the owner exists.
+
+The Vercel build does not need a database. Runtime requests do. Do not use a localhost Postgres URL on Vercel.
+
+Do not cache authenticated pages or money data at the CDN. The service worker caches static assets only.
+
+## Backup
+
+CSV export, owner only:
+
+```bash
+GET /api/export?from=2026-04-01&to=2026-04-30
+```
+
+The file starts with a UTF-8 BOM so Hindi opens correctly in Excel. Cells that start with `=`, `+`, `-`, or `@` are escaped.
+
+Full database backup:
+
+```bash
+pg_dump "$DATABASE_URL_UNPOOLED" > maruti-palace.sql
+```
+
+Restore with `psql` against a empty database. Keep CSV exports as a second copy of the daily slips.
